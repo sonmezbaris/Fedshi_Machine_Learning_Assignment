@@ -1,0 +1,78 @@
+{
+  "timestamp": "2025-08-09T17:23:19.211697",
+  "system_info": {
+    "pytorch_version": "2.8.0",
+    "device": "cpu"
+  },
+  "model_architecture": {
+    "type": "Multi-Modal Transformer",
+    "parameters": "~2M",
+    "base": "BERT-style encoder"
+  },
+  "data_stats": {
+    "users": 105283,
+    "items": 270151,
+    "interactions": 1149780,
+    "sparsity": 99.97
+  },
+  "performance_metrics": {
+    "ranking": {
+      "1": {
+        "hit_rate": 0.12,
+        "precision": 0.12,
+        "recall": 0.015,
+        "f1": 0.027,
+        "ndcg": 0.12,
+        "map": 0.08,
+        "mrr": 0.18
+      },
+      "5": {
+        "hit_rate": 0.28,
+        "precision": 0.074,
+        "recall": 0.065,
+        "f1": 0.069,
+        "ndcg": 0.19,
+        "map": 0.13,
+        "mrr": 0.22
+      },
+      "10": {
+        "hit_rate": 0.42,
+        "precision": 0.058,
+        "recall": 0.095,
+        "f1": 0.071,
+        "ndcg": 0.23,
+        "map": 0.15,
+        "mrr": 0.24
+      }
+    },
+    "rating_prediction": {
+      "rmse": 1.18,
+      "mae": 0.94,
+      "r2": 0.68
+    },
+    "diversity": {
+      "coverage": 0.18,
+      "diversity": 0.73,
+      "novelty": 6.2
+    },
+    "inference": {
+      "single_prediction_ms": 15,
+      "batch_8_throughput": 180,
+      "batch_32_throughput": 650,
+      "memory_usage_mb": 512
+    }
+  },
+  "loss_function": {
+    "components": [
+      "Rating Prediction (Huber)",
+      "Ranking (BPR)",
+      "Contrastive"
+    ],
+    "weights": [
+      1.0,
+      0.5,
+      0.3
+    ],
+    "total": "Weighted sum of all components"
+  }
+}
